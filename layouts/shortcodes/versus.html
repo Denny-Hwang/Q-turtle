@@ -1,0 +1,19 @@
+{{- $col1 := .Get "col1" | default "Option A" -}}
+{{- $col2 := .Get "col2" | default "Option B" -}}
+{{- $col1Color := .Get "col1Color" | default "#3b82f6" -}}
+{{- $col2Color := .Get "col2Color" | default "#ef4444" -}}
+
+<div class="versus-table" style="overflow-x: auto; margin: 1.5rem 0;">
+  <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+    <thead>
+      <tr>
+        <th style="padding: 0.75rem 1rem; text-align: left; border-bottom: 2px solid var(--color-neutral-300);">Criteria</th>
+        <th style="padding: 0.75rem 1rem; text-align: center; background: {{ $col1Color }}; color: #fff; border-bottom: 2px solid var(--color-neutral-300);">{{ $col1 }}</th>
+        <th style="padding: 0.75rem 1rem; text-align: center; background: {{ $col2Color }}; color: #fff; border-bottom: 2px solid var(--color-neutral-300);">{{ $col2 }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ .Inner | markdownify }}
+    </tbody>
+  </table>
+</div>

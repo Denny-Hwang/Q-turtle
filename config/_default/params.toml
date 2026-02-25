@@ -1,0 +1,10 @@
+# ── Blowfish params (supplements hugo.toml) ──
+
+# Enable KaTeX math rendering
+enableMath = true
+
+# Enable Mermaid diagrams
+enableMermaid = true
+
+# Code copy button
+enableCodeCopy = true

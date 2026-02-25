@@ -1,0 +1,14 @@
+{
+  "name": "q-turtle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Q-turtle — A quantum computing blog built with Hugo + Blowfish",
+  "scripts": {
+    "build": "hugo --gc --minify",
+    "index": "npx pagefind --site public",
+    "dev": "hugo server -D"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
+  }
+}

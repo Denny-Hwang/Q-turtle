@@ -1,0 +1,38 @@
+{{- $title   := .Get "title" -}}
+{{- $authors := .Get "authors" -}}
+{{- $arxiv   := .Get "arxiv" -}}
+{{- $year    := .Get "year" -}}
+{{- $difficulty := .Get "difficulty" | default "intermediate" -}}
+
+<div class="paper-card" style="border: 1px solid var(--color-neutral-300); border-radius: 0.5rem; padding: 1.25rem; margin: 1.5rem 0; background: var(--color-neutral-50);">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+    <h4 style="margin: 0; font-size: 1.1rem; line-height: 1.4;">📄 {{ $title }}</h4>
+    <span style="
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      {{ if eq $difficulty "beginner" }}
+        background: #d1fae5; color: #065f46;
+      {{ else if eq $difficulty "intermediate" }}
+        background: #dbeafe; color: #1e40af;
+      {{ else if eq $difficulty "advanced" }}
+        background: #fef3c7; color: #92400e;
+      {{ else }}
+        background: #fce7f3; color: #9d174d;
+      {{ end }}
+    ">{{ $difficulty }}</span>
+  </div>
+  <p style="margin: 0.5rem 0 0; color: var(--color-neutral-500); font-size: 0.9rem;">
+    {{ $authors }}{{ with $year }} ({{ . }}){{ end }}
+  </p>
+  {{ with $arxiv }}
+  <p style="margin: 0.4rem 0 0;">
+    <a href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener" style="font-size: 0.85rem;">
+      arXiv:{{ . }} ↗
+    </a>
+  </p>
+  {{ end }}
+</div>
